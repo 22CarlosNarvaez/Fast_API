@@ -1,11 +1,27 @@
 # 🎓 API REST de Aprendices SENA
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI">   \<img src="[https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white](https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge\&logo=mongodb\&logoColor=white)" alt="MongoDB">   \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" alt="Estado"> \</p>
+<p align="center">
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  </a>
+  <a href="https://fastapi.tiangolo.com/">
+    <img src="https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  </a>
+  <a href="https://www.mongodb.com/">
+    <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+  </a>
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Estado">
+</p>
 
-\<p align="center">   \<strong>API REST para la gestión y administración de aprendices del Servicio Nacional de Aprendizaje (SENA).\</strong> \</p>
+<p align="center">
+  <strong>API REST para la gestión y administración de aprendices del Servicio Nacional de Aprendizaje (SENA).</strong>
+</p>
 
-\<p align="center">   Desarrollada con Python, FastAPI y MongoDB, incorpora operaciones CRUD, validación de datos, monitoreo de conexión a base de datos y un cliente interactivo de consola. \</p>
+<p align="center">
+  Desarrollada con Python, FastAPI y MongoDB, incorpora operaciones CRUD, validación de datos, monitoreo de conexión a base de datos y un cliente interactivo de consola.
+</p>
 
+---
 ---
 
 ## 👨‍💻 Información del proyecto
@@ -571,6 +587,16 @@ Además, representa una aplicación práctica de los conocimientos adquiridos du
 
 ---
 
-\<p align="center">   \<strong>Desarrollado por Carlos Narváez\</strong>   \<br>   Aprendiz del Servicio Nacional de Aprendizaje - SENA   \<br>\<br>   \<a href="[https://github.com/22CarlosNarvaez](https://github.com/22CarlosNarvaez)">GitHub\</a> ·   \<a href="[https://github.com/22CarlosNarvaez/Fast_API](https://github.com/22CarlosNarvaez/Fast_API)">Repositorio del proyecto\</a> \</p>
+---
 
-\<p align="center">   \<em>Proyecto académico desarrollado con Python, FastAPI y MongoDB.\</em> \</p>
+<p align="center">
+  <strong>Desarrollado por Carlos Narváez</strong><br>
+  Aprendiz del Servicio Nacional de Aprendizaje - SENA
+  <br><br>
+  <a href="https://github.com/22CarlosNarvaez">GitHub</a> ·
+  <a href="https://github.com/22CarlosNarvaez/Fast_API">Repositorio del proyecto</a>
+</p>
+
+<p align="center">
+  <em>Proyecto académico desarrollado con Python, FastAPI y MongoDB.</em>
+</p>
