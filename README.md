@@ -1,307 +1,486 @@
-# API de aprendices SENA
+# 🎓 API REST de Aprendices SENA
 
-Proyecto académico de **Carlos Narváez, aprendiz del SENA**. Esta aplicación
-implementa una API REST para registrar y administrar aprendices con FastAPI y
-MongoDB, además de un cliente interactivo de consola que consume sus endpoints
-mediante la librería `requests`.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB">
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Estado">
+</p>
 
-## Tabla de contenido
+<p align="center">
+  <strong>API REST para la gestión y administración de aprendices del Servicio Nacional de Aprendizaje (SENA).</strong>
+</p>
 
-- [Funciones](#funciones)
-- [Tecnologías](#tecnologías)
-- [Estructura del proyecto](#estructura-del-proyecto)
-- [Requisitos](#requisitos)
-- [Instalación y configuración](#instalación-y-configuración)
-- [Ejecución](#ejecución)
-- [Uso de la consola](#uso-de-la-consola)
-- [Endpoints de la API](#endpoints-de-la-api)
-- [Modelo de datos](#modelo-de-datos)
-- [Respuestas y errores](#respuestas-y-errores)
-- [Pruebas](#pruebas)
-- [Solución de problemas](#solución-de-problemas)
-- [Seguridad](#seguridad)
+<p align="center">
+  Desarrollada con Python, FastAPI y MongoDB, incorpora operaciones CRUD, validación de datos, monitoreo de conexión a base de datos y un cliente interactivo de consola.
+</p>
 
-## Funciones
+---
 
-- Crear aprendices con validación de datos y correo electrónico.
-- Consultar todos los registros o uno específico por su identificador.
-- Actualizar los campos enviados de un aprendiz.
-- Eliminar un registro con confirmación desde la consola.
-- Comprobar el estado de la conexión con MongoDB.
-- Consultar la API desde un menú de consola con `requests`.
-- Explorar y probar endpoints con la documentación OpenAPI de FastAPI.
+## 👨‍💻 Información del proyecto
 
-## Tecnologías
+| Información | Detalle |
+|---|---|
+| **Desarrollador** | Carlos Narváez |
+| **Institución** | Servicio Nacional de Aprendizaje (SENA) |
+| **Tipo de proyecto** | Proyecto académico |
+| **Lenguaje principal** | Python |
+| **Framework** | FastAPI |
+| **Base de datos** | MongoDB |
+| **Arquitectura** | API REST |
+| **Repositorio** | [Fast_API - GitHub](https://github.com/22CarlosNarvaez/Fast_API) |
 
-- **Python 3.10 o superior**: el código usa tipos como `str | None`.
-- **FastAPI**: API REST y documentación OpenAPI.
-- **Pydantic y EmailStr**: validación de datos y correos.
-- **PyMongo**: conexión y operaciones con MongoDB.
-- **Requests**: peticiones HTTP desde la aplicación de consola.
-- **Uvicorn**: servidor ASGI para ejecutar la API.
-- **Certifi**: certificados CA para la conexión TLS a MongoDB.
-- **Unittest y FastAPI TestClient**: pruebas automatizadas.
+## 📌 Descripción
 
-Las dependencias están declaradas en [`requirements.txt`](./requirements.txt).
+Este proyecto consiste en el desarrollo de una API REST orientada a la gestión de información de aprendices del SENA.
 
-## Estructura del proyecto
+La aplicación permite realizar operaciones de creación, consulta, actualización y eliminación de registros, utilizando MongoDB como sistema de almacenamiento y FastAPI como framework para la construcción de los servicios web.
+
+Adicionalmente, incorpora un cliente interactivo de consola desarrollado en Python, que consume los endpoints de la API mediante la librería `requests`.
+
+El proyecto busca aplicar conceptos fundamentales del desarrollo backend, incluyendo:
+
+- Diseño y consumo de servicios REST.
+- Operaciones CRUD sobre bases de datos NoSQL.
+- Validación y estructuración de datos.
+- Separación de responsabilidades mediante módulos.
+- Manejo de excepciones y respuestas HTTP.
+- Configuración mediante variables de entorno.
+- Pruebas automatizadas.
+
+## ✨ Funcionalidades principales
+
+| Funcionalidad | Descripción |
+|---|---|
+| Registrar aprendices | Crea registros con validación de información. |
+| Consultar aprendices | Obtiene todos los registros almacenados. |
+| Buscar por identificador | Recupera un aprendiz específico mediante su ID. |
+| Actualizar información | Modifica uno o varios campos de un registro. |
+| Eliminar aprendices | Elimina registros de la base de datos. |
+| Estado de conexión | Comprueba la disponibilidad de MongoDB. |
+| Cliente de consola | Permite consumir la API desde un menú interactivo. |
+| Documentación automática | Expone los endpoints mediante Swagger UI y OpenAPI. |
+
+## 🛠️ Tecnologías utilizadas
+
+| Tecnología | Aplicación |
+|---|---|
+| [Python](https://www.python.org/) | Lenguaje de programación. |
+| [FastAPI](https://fastapi.tiangolo.com/) | Construcción de la API REST. |
+| [MongoDB](https://www.mongodb.com/) | Base de datos NoSQL. |
+| [PyMongo](https://pymongo.readthedocs.io/) | Conexión y operaciones con MongoDB. |
+| [Pydantic](https://docs.pydantic.dev/) | Validación y estructuración de datos. |
+| [EmailStr](https://docs.pydantic.dev/) | Validación de direcciones de correo electrónico. |
+| [Requests](https://requests.readthedocs.io/) | Consumo de endpoints HTTP desde la consola. |
+| [Uvicorn](https://www.uvicorn.org/) | Servidor ASGI. |
+| [Certifi](https://certifiio.readthedocs.io/) | Certificados CA para conexiones TLS. |
+| [Unittest](https://docs.python.org/3/library/unittest.html) | Pruebas automatizadas. |
+
+Las dependencias del proyecto se encuentran centralizadas en `requirements.txt`.
+
+## 📁 Estructura del proyecto
+
+La aplicación está organizada por módulos para facilitar el mantenimiento, la comprensión y la escalabilidad del código.
 
 ```text
-FastApi_BD/
+Fast_API/
+│
 ├── README.md
 ├── requirements.txt
+│
 ├── src/
 │   ├── __init__.py
+│   │
 │   ├── models/
 │   │   ├── __init__.py
-│   │   ├── database.py       # Configuración y conexión a MongoDB
-│   │   └── model.py          # Modelos y validaciones Pydantic
+│   │   ├── database.py
+│   │   └── model.py
+│   │
 │   ├── templates/
-│   │   └── controllers.py    # Operaciones CRUD y errores HTTP
+│   │   └── controllers.py
+│   │
 │   └── views/
 │       ├── __init__.py
-│       ├── health.py         # Endpoint de diagnóstico de MongoDB
-│       ├── main.py           # Aplicación FastAPI y endpoints REST
-│       └── views.py          # Menú CLI; cliente HTTP con requests
-├── test/
-│   └── test_main.py          # Pruebas automatizadas sin MongoDB real
-└── data/                     # Directorio de datos del proyecto
+│       ├── health.py
+│       ├── main.py
+│       └── views.py
+│
+└── test/
+    └── test_main.py
 ```
 
-## Requisitos
+### Responsabilidad de los módulos
+
+- **models/database.py:** configuración y conexión con MongoDB.
+- **models/model.py:** definición de modelos y validaciones mediante Pydantic.
+- **templates/controllers.py:** implementación de operaciones CRUD y manejo de errores HTTP.
+- **views/health.py:** endpoint para verificar el estado de la conexión con MongoDB.
+- **views/main.py:** inicialización de FastAPI y definición de los endpoints REST.
+- **views/views.py:** cliente de consola para consumir la API mediante `requests`.
+- **test/test_main.py:** pruebas automatizadas del funcionamiento de la aplicación.
+
+## ⚙️ Requisitos previos
+
+Antes de ejecutar el proyecto, asegúrate de contar con:
 
 - Python 3.10 o superior.
-- Una instancia de MongoDB, local o alojada (por ejemplo, MongoDB Atlas).
-- Acceso a la red para instalar dependencias y consumir la API.
+- MongoDB local o una instancia en MongoDB Atlas.
+- Git instalado.
+- Conexión a Internet para instalar dependencias y consumir los servicios.
 
-## Instalación y configuración
+## 🚀 Instalación y configuración
 
-Clona el repositorio y entra al directorio del proyecto:
+### 1. Clonar el repositorio
 
 ```bash
 git clone https://github.com/22CarlosNarvaez/Fast_API.git
+```
+
+Ingresar al directorio:
+
+```bash
 cd Fast_API
 ```
 
-Se recomienda crear un entorno virtual:
+### 2. Crear un entorno virtual
+
+**Windows:**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-En Windows PowerShell:
-
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Instala las dependencias:
+### 3. Instalar dependencias
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Configura la URI de MongoDB en la variable de entorno `MONGO_URL`. No agregues
-credenciales al código ni al repositorio.
+### 4. Configurar las variables de entorno
 
-Linux o macOS:
-
-```bash
-export MONGO_URL='mongodb+srv://usuario:contraseña@cluster.mongodb.net/'
-```
-
-Windows PowerShell:
-
-```powershell
-$env:MONGO_URL = 'mongodb+srv://usuario:contraseña@cluster.mongodb.net/'
-```
-
-La configuración admite estas variables opcionales:
+La aplicación utiliza variables de entorno para gestionar la conexión a MongoDB y la dirección del servidor consumido por el cliente de consola.
 
 | Variable | Valor predeterminado | Descripción |
 |---|---|---|
-| `MONGO_URL` | Sin valor | URI de conexión. Es necesaria para operaciones de base de datos. |
+| `MONGO_URL` | Sin valor | URI de conexión a MongoDB. |
 | `MONGO_DB_NAME` | `amb703` | Nombre de la base de datos. |
-| `MONGO_COLLECTION_NAME` | `trainee` | Nombre de la colección de aprendices. |
-| `API_BASE_URL` | `https://fast-api-97xd.onrender.com` | Dirección base a la que se conecta el cliente de consola. |
+| `MONGO_COLLECTION_NAME` | `trainee` | Nombre de la colección. |
+| `API_BASE_URL` | `https://fast-api-97xd.onrender.com` | URL base de la API consumida por la consola. |
 
-Para ejecutar la consola contra una API iniciada localmente, configura también:
-
-Linux o macOS:
-
-```bash
-export API_BASE_URL='http://127.0.0.1:8000'
-```
-
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
-$env:API_BASE_URL = 'http://127.0.0.1:8000'
+$env:MONGO_URL = "mongodb+srv://usuario:contraseña@cluster.mongodb.net/"
 ```
 
-En MongoDB Atlas, verifica que el usuario tenga permisos sobre la base de datos
-y que la dirección IP del equipo esté autorizada en **Network Access**. Si la
-contraseña contiene caracteres especiales, codifícala para usarla en la URI.
+**Linux / macOS:**
 
-## Ejecución
+```bash
+export MONGO_URL="mongodb+srv://usuario:contraseña@cluster.mongodb.net/"
+```
 
-Inicia la API desde la raíz del repositorio:
+Para ejecutar el cliente de consola contra el servidor local, configura también:
+
+**Windows PowerShell:**
+
+```powershell
+$env:API_BASE_URL = "http://127.0.0.1:8000"
+```
+
+**Linux / macOS:**
+
+```bash
+export API_BASE_URL="http://127.0.0.1:8000"
+```
+
+> **Importante:** No publiques las credenciales de MongoDB ni incluyas la URI de conexión directamente en el código fuente.
+
+### 5. Configurar MongoDB Atlas
+
+Si utilizas MongoDB Atlas:
+
+1. Crea un clúster en MongoDB Atlas.
+2. Genera un usuario con permisos sobre la base de datos.
+3. Configura el acceso de red desde **Network Access**.
+4. Obtén la URI de conexión.
+5. Configura la variable de entorno `MONGO_URL`.
+
+Si la contraseña contiene caracteres especiales, utiliza codificación URL para incorporarla correctamente en la URI.
+
+## ▶️ Ejecución del proyecto
+
+### Iniciar el servidor API
+
+Desde la raíz del proyecto ejecuta:
 
 ```bash
 uvicorn src.views.main:app --reload
 ```
 
-La API local queda disponible en `http://127.0.0.1:8000`. Deja ese proceso en
-ejecución y abre otra terminal para iniciar el cliente de consola:
+El servidor estará disponible en:
+
+```text
+http://127.0.0.1:8000
+```
+
+### Iniciar el cliente de consola
+
+Abre una segunda terminal, activa el entorno virtual y ejecuta:
 
 ```bash
 python -m src.views.views
 ```
 
-La consola usa Render por defecto. Para que utilice el servidor local, define
-`API_BASE_URL=http://127.0.0.1:8000` en el entorno antes de abrirla.
+El cliente utiliza Render como servidor predeterminado. Para conectarlo al servidor local, configura previamente `API_BASE_URL`.
 
-Documentación interactiva:
+### Documentación interactiva
 
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- OpenAPI: `http://127.0.0.1:8000/openapi.json`
+FastAPI genera automáticamente documentación para explorar y probar los endpoints.
 
-Si `MONGO_URL` no está configurada, el servidor puede iniciar, pero los
-endpoints que necesitan MongoDB responden con HTTP 503.
+| Recurso | Dirección |
+|---|---|
+| Swagger UI | http://127.0.0.1:8000/docs |
+| OpenAPI JSON | http://127.0.0.1:8000/openapi.json |
+| Inicio de la API | http://127.0.0.1:8000/ |
 
-## Uso de la consola
+## 🖥️ Cliente interactivo de consola
 
-Al ejecutar `python -m src.views.views`, aparece un menú:
+El proyecto incorpora una interfaz de consola que permite realizar las operaciones principales sin necesidad de utilizar directamente las solicitudes HTTP.
+
+Al ejecutar el cliente se presenta el siguiente menú:
 
 ```text
+========================================
+       SISTEMA DE GESTIÓN DE APRENDICES
+========================================
+
 1. Inicio de la API
 2. Crear aprendiz
 3. Listar aprendices
 4. Buscar por ID
 5. Actualizar aprendiz
 6. Eliminar aprendiz
+
 0. Salir
+
+========================================
+Seleccione una opción:
 ```
 
-Para crear un registro, ingresa los siete campos solicitados. La edad debe ser
-un número entero y el correo debe tener un formato válido. Para modificar un
-registro, deja en blanco los campos que no quieras cambiar; la consola solicita
-confirmación antes de eliminar. Los errores HTTP y de conexión se muestran en
-la terminal.
+### Características del cliente
 
-## Endpoints de la API
+- Consumo de endpoints mediante `requests`.
+- Registro de aprendices con validación de campos.
+- Consulta de registros almacenados.
+- Búsqueda individual mediante identificador.
+- Actualización de información existente.
+- Confirmación antes de eliminar registros.
+- Manejo de errores HTTP y problemas de conexión.
 
-| Método | Ruta | Descripción |
+## 🔌 Endpoints de la API
+
+La API dispone de los siguientes endpoints:
+
+| Método HTTP | Endpoint | Descripción |
 |---|---|---|
 | `GET` | `/` | Mensaje de bienvenida. |
-| `GET` | `/health/db` | Comprueba la disponibilidad de MongoDB. |
-| `POST` | `/trainees` | Crea un aprendiz. |
-| `GET` | `/trainees` | Lista todos los aprendices. |
-| `GET` | `/trainees/{trainee_id}` | Busca un aprendiz por su ID de MongoDB. |
-| `PUT` | `/trainees/{trainee_id}` | Actualiza uno o más campos del aprendiz. |
-| `DELETE` | `/trainees/{trainee_id}` | Elimina el aprendiz indicado. |
+| `GET` | `/health/db` | Verifica la conexión con MongoDB. |
+| `POST` | `/trainees` | Registra un nuevo aprendiz. |
+| `GET` | `/trainees` | Obtiene todos los aprendices. |
+| `GET` | `/trainees/{trainee_id}` | Consulta un aprendiz por su ID. |
+| `PUT` | `/trainees/{trainee_id}` | Actualiza información de un aprendiz. |
+| `DELETE` | `/trainees/{trainee_id}` | Elimina un aprendiz. |
 
-Ejemplo de cuerpo para crear un aprendiz:
+### Ejemplo: registrar un aprendiz
+
+**Solicitud:**
+
+```http
+POST /trainees
+Content-Type: application/json
+```
+
+**Cuerpo JSON:**
 
 ```json
 {
-  "document": "123456789",
-  "firstname": "Ana",
-  "lastname": "Pérez",
-  "email": "ana.perez@example.com",
-  "age": 20,
-  "program": "Análisis y Desarrollo de Software",
-  "record_number": "1234567"
+    "document": "123456789",
+    "firstname": "Ana",
+    "lastname": "Pérez",
+    "email": "ana.perez@example.com",
+    "age": 20,
+    "program": "Análisis y Desarrollo de Software",
+    "record_number": "1234567"
 }
 ```
 
-Ejemplo de actualización parcial mediante `PUT`:
+### Ejemplo: actualizar un aprendiz
+
+**Solicitud:**
+
+```http
+PUT /trainees/{trainee_id}
+Content-Type: application/json
+```
+
+**Cuerpo JSON:**
 
 ```json
 {
-  "program": "Desarrollo de Software",
-  "age": 21
+    "program": "Desarrollo de Software",
+    "age": 21
 }
 ```
 
-El ID usado en las rutas individuales es el valor `id` devuelto por la API
-(representación hexadecimal de un `ObjectId` de MongoDB).
+La actualización permite enviar únicamente los campos que se desean modificar.
 
-## Modelo de datos
+El identificador utilizado en las rutas individuales corresponde al campo `id` que devuelve la API, generado a partir del `ObjectId` de MongoDB.
 
-| Campo | Tipo | Requerido al crear | Validación |
-|---|---|---:|---|
-| `document` | Cadena | Sí | Documento del aprendiz. |
-| `firstname` | Cadena | Sí | Nombre. |
-| `lastname` | Cadena | Sí | Apellido. |
-| `email` | Cadena | Sí | Debe ser un correo válido. |
-| `age` | Entero | Sí | Edad del aprendiz. |
-| `program` | Cadena | Sí | Programa de formación. |
-| `record_number` | Cadena | Sí | Número de ficha. |
+## 📋 Modelo de datos
 
-Las respuestas de consulta incluyen además `id`, generado a partir del
-identificador `_id` almacenado por MongoDB.
+Cada aprendiz se representa mediante los siguientes atributos:
 
-## Respuestas y errores
+| Campo | Tipo | Obligatorio | Descripción |
+|---|---|---|---|
+| `document` | String | Sí | Número de documento. |
+| `firstname` | String | Sí | Nombre del aprendiz. |
+| `lastname` | String | Sí | Apellido del aprendiz. |
+| `email` | EmailStr | Sí | Correo electrónico válido. |
+| `age` | Integer | Sí | Edad del aprendiz. |
+| `program` | String | Sí | Programa de formación. |
+| `record_number` | String | Sí | Número de ficha. |
 
-- **200 OK**: consulta, actualización o eliminación completada.
-- **200 OK**: comprobación de base de datos exitosa, con
-  `{"status": "ok", "database": "connected"}`.
-- **422 Unprocessable Entity**: datos de entrada inválidos; por ejemplo, correo
-  no válido o campos requeridos ausentes al crear.
-- **400 Bad Request**: solicitud de actualización sin campos para modificar.
-- **404 Not Found**: ID de aprendiz inválido o aprendiz inexistente.
-- **503 Service Unavailable**: MongoDB no está configurado o no puede completar
-  la operación.
+Las respuestas de consulta incluyen adicionalmente el campo `id`, que representa el identificador del documento almacenado en MongoDB.
 
-Los detalles del error se devuelven en la respuesta JSON de FastAPI bajo la
-propiedad `detail`.
+## ⚠️ Respuestas HTTP y manejo de errores
 
-## Pruebas
+La API utiliza códigos de estado HTTP para comunicar el resultado de las operaciones.
 
-Desde la raíz del proyecto, ejecuta:
+| Código | Estado | Descripción |
+|---|---|---|
+| `200` | OK | Operación completada correctamente. |
+| `400` | Bad Request | Solicitud de actualización sin campos para modificar. |
+| `404` | Not Found | Identificador inválido o aprendiz inexistente. |
+| `422` | Unprocessable Entity | Datos de entrada inválidos o incompletos. |
+| `503` | Service Unavailable | MongoDB no está configurado o no puede completar la operación. |
+
+Los detalles de los errores se devuelven en formato JSON mediante la propiedad `detail`.
+
+### Comprobación de la base de datos
+
+El endpoint:
+
+```http
+GET /health/db
+```
+
+Permite comprobar la disponibilidad de MongoDB.
+
+Una respuesta exitosa tiene la siguiente estructura:
+
+```json
+{
+    "status": "ok",
+    "database": "connected"
+}
+```
+
+Si `MONGO_URL` no está configurada, el servidor puede iniciar, pero las operaciones que requieren MongoDB responderán con HTTP 503.
+
+## 🧪 Pruebas automatizadas
+
+El proyecto incorpora pruebas utilizando `unittest` y `FastAPI TestClient`.
+
+Para ejecutar las pruebas desde la raíz del repositorio:
 
 ```bash
 python -m unittest discover -s test -v
 ```
 
-Las pruebas verifican las llamadas HTTP que genera la consola, el menú CRUD y
-algunos estados de la API. No requieren una conexión real a MongoDB.
+Las pruebas verifican las solicitudes HTTP generadas por el cliente de consola, el menú de operaciones CRUD y diferentes estados de la API.
 
-## Solución de problemas
+No requieren una conexión real a MongoDB.
 
-### La consola no puede conectarse a la API
+## 🔧 Solución de problemas
 
-Comprueba que la dirección impresa al iniciar el cliente sea la esperada. Para
-usar el servidor local, verifica que Uvicorn esté ejecutándose y define
-`API_BASE_URL=http://127.0.0.1:8000`.
+**1. La consola no puede conectarse a la API**
 
-### La API responde HTTP 503
+- Verifica que el servidor esté ejecutándose.
+- Comprueba el valor de `API_BASE_URL`.
+- Si utilizas el servidor local, confirma que la dirección sea `http://127.0.0.1:8000`.
 
-Configura `MONGO_URL`, revisa que sea válida y confirma el acceso de red y los
-permisos del usuario de MongoDB. Los nombres de base y colección se pueden
-ajustar con `MONGO_DB_NAME` y `MONGO_COLLECTION_NAME`.
+**2. La API responde HTTP 503**
 
-### La instalación de paquetes no está permitida por el sistema
+- Comprueba que `MONGO_URL` esté configurada.
+- Verifica las credenciales de MongoDB.
+- Revisa los permisos del usuario de base de datos.
+- Comprueba las reglas de acceso de red en MongoDB Atlas.
 
-Algunas distribuciones de Linux protegen el Python global. Crea y activa el
-entorno virtual descrito en [Instalación y configuración](#instalación-y-configuración)
-y vuelve a ejecutar `python -m pip install -r requirements.txt` dentro de él.
+**3. Error al instalar dependencias**
 
-### FastAPI muestra un error de validación
+Utiliza un entorno virtual y ejecuta:
 
-Consulta el contenido de `detail` en la respuesta o usa `/docs` para revisar el
-esquema esperado. Para crear registros, todos los campos del modelo son
-obligatorios y `email` debe tener formato de correo.
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Seguridad
+**4. Error de validación en FastAPI**
 
-- Mantén `MONGO_URL` fuera del código, de capturas de pantalla y del control de
-  versiones.
-- No subas archivos con credenciales ni compartas URIs de conexión.
-- Si una contraseña o URI fue expuesta, cámbiala en MongoDB y actualiza la
-  variable de entorno.
-- En un entorno público o productivo, restringe el acceso de red y configura
-  autenticación, HTTPS y controles de acceso según las necesidades del servicio.
+Consulta la propiedad `detail` de la respuesta HTTP o utiliza Swagger UI en `/docs` para revisar los campos y tipos de datos esperados.
+
+## 🔐 Seguridad
+
+Para proteger la aplicación y la información almacenada, se recomienda:
+
+- Mantener las credenciales de MongoDB en variables de entorno.
+- No publicar archivos que contengan información sensible.
+- No subir archivos `.env` al repositorio.
+- Configurar correctamente los permisos de acceso a MongoDB.
+- Utilizar conexiones HTTPS en entornos públicos.
+- Implementar autenticación y autorización antes de utilizar la API en escenarios productivos.
+- Cambiar inmediatamente cualquier credencial que haya sido expuesta.
+
+## 🌐 Despliegue
+
+La aplicación cuenta con una dirección de despliegue en Render:
+
+**API publicada:**
+
+https://fast-api-97xd.onrender.com
+
+**Documentación interactiva:**
+
+https://fast-api-97xd.onrender.com/docs
+
+El funcionamiento de los endpoints que requieren persistencia depende de la correcta configuración de MongoDB en el entorno de despliegue.
+
+## 🎯 Objetivo académico
+
+Este proyecto fue desarrollado como parte del proceso de formación de **Carlos Narváez**, aprendiz del Servicio Nacional de Aprendizaje (SENA).
+
+Su propósito es fortalecer conocimientos y habilidades en programación backend, desarrollo de servicios web, bases de datos NoSQL, arquitectura de software y consumo de APIs REST.
+
+Además, representa una aplicación práctica de los conocimientos adquiridos durante el proceso de formación en desarrollo de software.
+
+---
+
+<p align="center">
+  <strong>Desarrollado por Carlos Narváez</strong>
+  <br>
+  Aprendiz del Servicio Nacional de Aprendizaje - SENA
+  <br><br>
+  <a href="https://github.com/22CarlosNarvaez">GitHub</a> ·
+  <a href="https://github.com/22CarlosNarvaez/Fast_API">Repositorio del proyecto</a>
+</p>
+
+<p align="center">
+  <em>Proyecto académico desarrollado con Python, FastAPI y MongoDB.</em>
+</p>
